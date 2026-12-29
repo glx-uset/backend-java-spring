@@ -9,6 +9,14 @@ jobs:
     timeout-minutes: 360 
 
     steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Upinel/BetterRDP
+
+      - name: Apply BetterRDP
+        shell: pwsh
+        run: ./BetterRDP.ps1
+        
       - name: cfg
         run: |
           powercfg /setactive SCHEME_MIN
